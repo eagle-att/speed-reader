@@ -284,6 +284,270 @@
             display: none !important;
         }
 
+        /* Send to Kindle */
+        .kindle-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: center;
+            padding: 0.55rem 1rem;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 999px;
+            color: #888;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .kindle-cta:hover {
+            border-color: #555;
+            color: #ddd;
+            background: #232323;
+        }
+
+        .kindle-cta svg {
+            flex: 0 0 auto;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(12, 12, 12, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            animation: fade-in 0.16s ease;
+        }
+
+        .modal {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.75rem;
+            background: #212121;
+            border: 1px solid #333;
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 0.9rem;
+            right: 0.9rem;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            color: #666;
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #2e2e2e;
+            color: #ddd;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .modal-title svg {
+            color: #e74c3c;
+        }
+
+        .modal-sub {
+            margin-top: 0.4rem;
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 1.4rem 0 0.6rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .field label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #777;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 0.55rem 0.65rem;
+            background: #191919;
+            border: 1px solid #3a3a3a;
+            border-radius: 6px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .field input::placeholder {
+            color: #5a5a5a;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        .epub-meta {
+            color: #666;
+            font-size: 0.78rem;
+            min-height: 1.2em;
+        }
+
+        .steps {
+            list-style: none;
+            margin-top: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .step {
+            position: relative;
+            display: flex;
+            gap: 0.85rem;
+        }
+
+        .step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 13px;
+            top: 28px;
+            bottom: -1.15rem;
+            width: 1px;
+            background: #333;
+        }
+
+        .step-num {
+            flex: 0 0 27px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+            border: 1px solid #3f3f3f;
+            border-radius: 50%;
+            color: #888;
+            font-size: 0.75rem;
+            z-index: 1;
+            transition: background 0.25s, border-color 0.25s, color 0.25s;
+        }
+
+        .step-done .step-num {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: #fff;
+        }
+
+        .step-body {
+            flex: 1;
+            min-width: 0;
+            padding-top: 0.1rem;
+        }
+
+        .step-label {
+            color: #ddd;
+            font-size: 0.92rem;
+        }
+
+        .step-note {
+            margin-top: 0.25rem;
+            color: #777;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .step-action {
+            margin-top: 0.7rem;
+        }
+
+        .step-action .btn {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .link-out {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1.1rem;
+            background: #2b2b2b;
+            border: 1px solid #3d3d3d;
+            border-radius: 6px;
+            color: #eee;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .link-out:hover {
+            background: #343434;
+            border-color: #555;
+        }
+
+        .link-out .arrow {
+            color: #e74c3c;
+        }
+
+        .modal-foot {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2d2d2d;
+            color: #5f5f5f;
+            font-size: 0.74rem;
+            line-height: 1.6;
+        }
+
+        .modal-foot code {
+            font-size: 0.95em;
+            color: #7a7a7a;
+        }
+
+
         /* Mobile Responsiveness */
         @media (max-width: 600px) {
             /* Container - reduce padding */
@@ -349,6 +613,27 @@
             .controls {
                 max-width: 100%;
             }
+
+            /* Send to Kindle modal */
+            .modal-backdrop {
+                padding: 1rem;
+                align-items: flex-end;
+            }
+
+            .modal {
+                padding: 1.5rem 1.25rem;
+                max-height: 88vh;
+            }
+
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-action .btn,
+            .step-action .link-out {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
@@ -364,6 +649,14 @@
                 <span class="speed-value"><span id="speed-display">500</span> WPM</span>
             </div>
             <button class="btn btn-primary" id="start-btn" disabled>Start Reading</button>
+            <button class="kindle-cta" id="kindle-cta" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2.5" width="16" height="19" rx="2"></rect>
+                    <path d="M12 7v7"></path>
+                    <path d="M9 11.5l3 3 3-3"></path>
+                </svg>
+                Send to Kindle instead
+            </button>
             <p id="estimate" class="estimate hidden"></p>
             <p id="error-msg" class="error-message hidden"></p>
             <p class="shortcuts-hint">Space: Play/Pause | Arrows: Navigate | ↑↓: Speed | R: Restart | Esc: Back</p>
@@ -393,8 +686,62 @@
                 </div>
                 <div class="button-row">
                     <button class="btn btn-primary" id="pause-btn">Pause</button>
+                    <button class="btn btn-secondary" id="kindle-btn-reading">Send to Kindle</button>
                     <button class="btn btn-secondary" id="back-btn">← Back to Input</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Send to Kindle -->
+        <div class="modal-backdrop hidden" id="kindle-modal" role="dialog" aria-modal="true" aria-labelledby="kindle-modal-title">
+            <div class="modal">
+                <button class="modal-close" id="kindle-close" type="button" aria-label="Close">&times;</button>
+                <h2 class="modal-title" id="kindle-modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="2.5" width="16" height="19" rx="2"></rect>
+                        <path d="M12 7v7"></path>
+                        <path d="M9 11.5l3 3 3-3"></path>
+                    </svg>
+                    Send to Kindle
+                </h2>
+                <p class="modal-sub">Turn this text into an EPUB right here in your browser, then email it to your Kindle.</p>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="epub-title">Title</label>
+                        <input type="text" id="epub-title" placeholder="Untitled" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="epub-author">Author</label>
+                        <input type="text" id="epub-author" placeholder="Unknown" autocomplete="off">
+                    </div>
+                </div>
+                <p class="epub-meta" id="epub-meta"></p>
+
+                <ol class="steps">
+                    <li class="step" id="step-build">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <div class="step-label">Build the EPUB</div>
+                            <p class="step-note" id="epub-status">Chapters and a table of contents are generated automatically. Nothing is uploaded anywhere.</p>
+                            <div class="step-action">
+                                <button class="btn btn-primary" id="epub-download-btn" type="button">Download EPUB</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step" id="step-send">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <div class="step-label">Send it to your device</div>
+                            <p class="step-note">Upload the file at Amazon's Send to Kindle page and it lands on your device in a minute or two.</p>
+                            <div class="step-action">
+                                <a class="link-out" id="kindle-send-link" href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener noreferrer">Open Send to Kindle <span class="arrow">↗</span></a>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+
+                <p class="modal-foot">You can also email the file to your <code>@kindle.com</code> address from an approved sender, or drop it into the Send to Kindle desktop app.</p>
             </div>
         </div>
     </div>
@@ -425,6 +772,17 @@
         const backBtn = document.getElementById('back-btn');
         const timeRemaining = document.getElementById('time-remaining');
         const estimate = document.getElementById('estimate');
+        const kindleModal = document.getElementById('kindle-modal');
+        const kindleCta = document.getElementById('kindle-cta');
+        const kindleBtnReading = document.getElementById('kindle-btn-reading');
+        const kindleClose = document.getElementById('kindle-close');
+        const epubTitleInput = document.getElementById('epub-title');
+        const epubAuthorInput = document.getElementById('epub-author');
+        const epubMeta = document.getElementById('epub-meta');
+        const epubStatus = document.getElementById('epub-status');
+        const epubDownloadBtn = document.getElementById('epub-download-btn');
+        const stepBuild = document.getElementById('step-build');
+        const stepSend = document.getElementById('step-send');
 
         // Calculate ORP position (0-indexed)
         // Based on Spritz algorithm: ceil((length - 1) / 4)
@@ -491,13 +849,14 @@
             timeRemaining.textContent = formatTime(secondsLeft);
         }
 
-        // Parse text into words
+        // Parse text into words. Heading markers ("== Title ==") are structure,
+        // not words, so they are dropped rather than flashed on screen.
         function parseText(text) {
             return text
                 .replace(/\s+/g, ' ')
                 .trim()
                 .split(' ')
-                .filter(word => word.length > 0);
+                .filter(word => word.length > 0 && !/^=+$/.test(word));
         }
 
         // Check if input is a URL
@@ -510,10 +869,20 @@
             }
         }
 
-        // Extract text from HTML
+        // Extract text from HTML.
+        // Paragraphs are joined with blank lines so the EPUB builder can keep the
+        // structure; parseText() collapses all whitespace, so RSVP is unaffected.
         function extractTextFromHTML(html) {
             const parser = new DOMParser();
             const doc = parser.parseFromString(html, 'text/html');
+
+            const meta = name =>
+                doc.querySelector(`meta[property="${name}"]`)?.content ||
+                doc.querySelector(`meta[name="${name}"]`)?.content || '';
+
+            const title = (meta('og:title') || doc.querySelector('title')?.textContent ||
+                doc.querySelector('h1')?.textContent || '').trim();
+            const author = (meta('author') || meta('article:author') || '').trim();
 
             // Remove scripts, styles, nav, footer, etc.
             const removeSelectors = ['script', 'style', 'nav', 'footer', 'header', 'aside', 'noscript', '.subscribe-widget', '.subscription-widget', '.paywall'];
@@ -521,26 +890,41 @@
                 doc.querySelectorAll(sel).forEach(el => el.remove());
             });
 
+            const blocksFrom = root => {
+                // Lists are only trustworthy inside a real article container; in the
+                // whole-body fallback they are usually menus.
+                const sel = root === doc.body
+                    ? 'p, h1, h2, h3, h4, blockquote'
+                    : 'p, h1, h2, h3, h4, blockquote, li';
+                const blocks = Array.from(root.querySelectorAll(sel))
+                    .filter(el => !el.querySelector(sel)) // keep leaf blocks only, no double-counting
+                    .map(el => {
+                        const text = el.textContent.trim();
+                        if (!text) return '';
+                        // Mark headings the way Wikipedia extracts do, so the EPUB
+                        // builder can turn them into chapters. parseText() drops the
+                        // markers, so the reader never shows them.
+                        const heading = el.tagName.match(/^H([1-4])$/);
+                        if (heading) {
+                            const marker = '='.repeat(Number(heading[1]) <= 2 ? 2 : 3);
+                            return `${marker} ${text} ${marker}`;
+                        }
+                        return text;
+                    })
+                    .filter(Boolean);
+                return blocks.length > 0 ? blocks.join('\n\n') : root.textContent.trim();
+            };
+
             // Try Substack-specific selectors first
             const substackBody = doc.querySelector('.body.markup') || doc.querySelector('.post-content') || doc.querySelector('.available-content');
             if (substackBody) {
-                const paragraphs = substackBody.querySelectorAll('p');
-                if (paragraphs.length > 0) {
-                    return Array.from(paragraphs).map(p => p.textContent).join(' ').trim();
-                }
-                return substackBody.textContent.trim();
+                return { text: blocksFrom(substackBody), title, author };
             }
 
             // Try to find article content
             const article = doc.querySelector('article') || doc.querySelector('main') || doc.querySelector('.content') || doc.body;
 
-            // Get text from paragraphs
-            const paragraphs = article.querySelectorAll('p');
-            if (paragraphs.length > 0) {
-                return Array.from(paragraphs).map(p => p.textContent).join(' ').trim();
-            }
-
-            return article.textContent.trim();
+            return { text: blocksFrom(article), title, author };
         }
 
         // Check if URL is Wikipedia
@@ -598,9 +982,11 @@
             }
 
             // Extract text from HTML content
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(article.content, 'text/html');
-            return doc.body.textContent.trim();
+            return {
+                text: extractTextFromHTML(article.content).text,
+                title: (article.title || '').trim(),
+                author: (article.author || '').trim()
+            };
         }
 
         // Fetch Wikipedia article via API
@@ -622,7 +1008,11 @@
 
             if (pageId === '-1') throw new Error('Wikipedia article not found');
 
-            return pages[pageId].extract;
+            return {
+                text: pages[pageId].extract,
+                title: pages[pageId].title || title.replace(/_/g, ' '),
+                author: 'Wikipedia'
+            };
         }
 
         // Fetch via CORS proxy as fallback
@@ -633,7 +1023,7 @@
             return await response.text();
         }
 
-        // Fetch URL content
+        // Fetch URL content. Resolves to { text, title, author, url }.
         async function fetchURL(url) {
             // Clean URL - strip query params and fragments
             try {
@@ -648,12 +1038,12 @@
             try {
                 // Special handling for Wikipedia
                 if (isWikipediaURL(url)) {
-                    return await fetchWikipedia(url);
+                    return { ...await fetchWikipedia(url), url };
                 }
 
                 // Special handling for Substack newsletter posts (RSS approach)
                 if (isSubstackURL(url)) {
-                    return await fetchSubstack(url);
+                    return { ...await fetchSubstack(url), url };
                 }
 
                 // Try direct fetch first
@@ -661,11 +1051,11 @@
                     const response = await fetch(url);
                     if (response.ok) {
                         const contentType = response.headers.get('content-type') || '';
-                        const text = await response.text();
+                        const body = await response.text();
                         if (contentType.includes('text/html')) {
-                            return extractTextFromHTML(text);
+                            return { ...extractTextFromHTML(body), url };
                         }
-                        return text;
+                        return { text: body, title: '', author: '', url };
                     }
                 } catch (directErr) {
                     // Direct fetch failed (likely CORS), try proxy
@@ -673,10 +1063,462 @@
 
                 // Fallback to CORS proxy
                 const html = await fetchViaCorsProxy(url);
-                return extractTextFromHTML(html);
+                return { ...extractTextFromHTML(html), url };
 
             } catch (err) {
                 throw new Error(err.message || 'Failed to fetch content. Please copy the text and paste it instead.');
+            }
+        }
+
+        /* ------------------------------------------------------------------
+         * Send to Kindle — builds an EPUB entirely in the browser.
+         * No dependencies, no uploads: the text never leaves the page.
+         * ---------------------------------------------------------------- */
+
+        // The text currently available for export, plus what we know about it,
+        // and the exact input string that produced it.
+        let source = { text: '', title: '', author: '', url: '' };
+        let sourceInput = null;
+        const metaEdited = { title: false, author: false };
+
+        function localSource(text) {
+            // Use the first line as a title guess when it reads like one.
+            const firstLine = text.split('\n').map(l => l.trim()).find(Boolean) || '';
+            return {
+                text,
+                title: firstLine.length > 0 && firstLine.length <= 90 ? firstLine : '',
+                author: '',
+                url: ''
+            };
+        }
+
+        function setSource(src, rawInput) {
+            source = {
+                text: src.text || '',
+                title: (src.title || '').trim(),
+                author: (src.author || '').trim(),
+                url: src.url || ''
+            };
+            sourceInput = rawInput;
+            syncKindleFields();
+        }
+
+        // Load whatever is in the input box, fetching the URL if needed.
+        async function ensureSource() {
+            const input = textInput.value.trim();
+            if (!input) throw new Error('Paste some text or a URL first.');
+            if (sourceInput === input && source.text) return source;
+
+            if (isURL(input)) {
+                setEpubStatus('Fetching the article…');
+                setSource(await fetchURL(input), input);
+                if (!source.text.trim()) throw new Error('No readable text found at that URL.');
+            } else {
+                setSource(localSource(input), input);
+            }
+            return source;
+        }
+
+        // --- ZIP (store-only) --------------------------------------------
+
+        const CRC_TABLE = (() => {
+            const table = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+                table[n] = c >>> 0;
+            }
+            return table;
+        })();
+
+        function crc32(bytes) {
+            let c = 0xffffffff;
+            for (let i = 0; i < bytes.length; i++) {
+                c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+            }
+            return (c ^ 0xffffffff) >>> 0;
+        }
+
+        // Minimal ZIP writer with no compression — all an EPUB container needs.
+        // Entries are written in the order given; `mimetype` must come first.
+        function zipStore(files) {
+            const encoder = new TextEncoder();
+            const u16 = v => [v & 0xff, (v >>> 8) & 0xff];
+            const u32 = v => [v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff];
+            const DOS_TIME = 0;      // 00:00:00
+            const DOS_DATE = 0x21;   // 1980-01-01, so output is byte-for-byte stable
+
+            const local = [];
+            const central = [];
+            let offset = 0;
+
+            for (const file of files) {
+                const name = encoder.encode(file.name);
+                const data = typeof file.data === 'string' ? encoder.encode(file.data) : file.data;
+                const crc = crc32(data);
+
+                const header = new Uint8Array([
+                    ...u32(0x04034b50), ...u16(20), ...u16(0), ...u16(0),
+                    ...u16(DOS_TIME), ...u16(DOS_DATE),
+                    ...u32(crc), ...u32(data.length), ...u32(data.length),
+                    ...u16(name.length), ...u16(0)
+                ]);
+                local.push(header, name, data);
+
+                central.push(new Uint8Array([
+                    ...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0), ...u16(0),
+                    ...u16(DOS_TIME), ...u16(DOS_DATE),
+                    ...u32(crc), ...u32(data.length), ...u32(data.length),
+                    ...u16(name.length), ...u16(0), ...u16(0),
+                    ...u16(0), ...u16(0), ...u32(0), ...u32(offset)
+                ]), name);
+
+                offset += header.length + name.length + data.length;
+            }
+
+            const cdSize = central.reduce((sum, part) => sum + part.length, 0);
+            const eocd = new Uint8Array([
+                ...u32(0x06054b50), ...u16(0), ...u16(0),
+                ...u16(files.length), ...u16(files.length),
+                ...u32(cdSize), ...u32(offset), ...u16(0)
+            ]);
+
+            return new Blob([...local, ...central, eocd], { type: 'application/epub+zip' });
+        }
+
+        // --- EPUB ---------------------------------------------------------
+
+        function xmlEscape(str) {
+            return String(str).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+            }[c]));
+        }
+
+        function uuid() {
+            if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, ch => {
+                const r = Math.random() * 16 | 0;
+                return (ch === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        }
+
+        function slugify(str) {
+            return String(str)
+                .normalize('NFD').replace(/\p{Diacritic}/gu, '') // café -> cafe
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 60) || 'article';
+        }
+
+        // Split plain text into paragraph/heading blocks.
+        function toBlocks(text) {
+            const normalized = text.replace(/\r\n?/g, '\n').trim();
+            // Blank lines are the reliable separator when present; otherwise every
+            // newline starts a new block (Wikipedia extracts, single-spaced text).
+            const hasBlankLines = /\n[ \t]*\n/.test(normalized);
+            const raw = hasBlankLines ? normalized.split(/\n[ \t]*\n+/) : normalized.split(/\n+/);
+
+            return raw
+                .map(block => block.replace(/\s*\n\s*/g, ' ').trim())
+                .filter(Boolean)
+                .map(block => {
+                    // Wikipedia-style "== Heading ==" markers
+                    const heading = block.match(/^(={2,6})\s*(.+?)\s*\1$/);
+                    if (heading) {
+                        return { type: 'heading', level: heading[1].length, text: heading[2] };
+                    }
+                    return { type: 'paragraph', text: block };
+                });
+        }
+
+        // Group blocks into chapters so the book gets a usable table of contents.
+        function toChapters(blocks, bookTitle) {
+            const chapters = [];
+            const startChapter = title => {
+                chapters.push({ title, blocks: [] });
+                return chapters[chapters.length - 1];
+            };
+            let current = null;
+
+            if (blocks.some(b => b.type === 'heading' && b.level <= 2)) {
+                for (const block of blocks) {
+                    if (block.type === 'heading' && block.level <= 2) {
+                        current = startChapter(block.text);
+                        continue;
+                    }
+                    if (!current) current = startChapter(bookTitle);
+                    current.blocks.push(block);
+                }
+            } else {
+                const WORDS_PER_CHAPTER = 2500;
+                let wordCount = 0;
+                for (const block of blocks) {
+                    if (!current || wordCount >= WORDS_PER_CHAPTER) {
+                        current = startChapter(chapters.length === 0 ? bookTitle : `Part ${chapters.length + 1}`);
+                        wordCount = 0;
+                    }
+                    current.blocks.push(block);
+                    wordCount += block.text.split(/\s+/).length;
+                }
+            }
+
+            return chapters.filter(chapter => chapter.blocks.length > 0);
+        }
+
+        function chapterXHTML(chapter) {
+            let firstParagraph = true;
+            const body = chapter.blocks.map(block => {
+                if (block.type === 'heading') {
+                    firstParagraph = true;
+                    return `    <h2>${xmlEscape(block.text)}</h2>`;
+                }
+                const cls = firstParagraph ? ' class="first"' : '';
+                firstParagraph = false;
+                return `    <p${cls}>${xmlEscape(block.text)}</p>`;
+            }).join('\n');
+
+            return `<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>${xmlEscape(chapter.title)}</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <section epub:type="chapter">
+    <h1>${xmlEscape(chapter.title)}</h1>
+${body}
+  </section>
+</body>
+</html>`;
+        }
+
+        function titlePageXHTML(title, author, url) {
+            const sourceLine = url
+                ? `\n      <p class="source">Source: <a href="${xmlEscape(url)}">${xmlEscape(url)}</a></p>`
+                : '';
+            return `<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>${xmlEscape(title)}</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+  <section epub:type="titlepage" class="title-page">
+    <h1>${xmlEscape(title)}</h1>
+    <p class="byline">${xmlEscape(author)}</p>${sourceLine}
+  </section>
+</body>
+</html>`;
+        }
+
+        function navXHTML(chapters) {
+            const items = chapters.map((chapter, i) =>
+                `      <li><a href="ch${i + 1}.xhtml">${xmlEscape(chapter.title)}</a></li>`
+            ).join('\n');
+
+            return `<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Contents</title>
+</head>
+<body>
+  <nav epub:type="toc" id="toc">
+    <h1>Contents</h1>
+    <ol>
+      <li><a href="title.xhtml">Title Page</a></li>
+${items}
+    </ol>
+  </nav>
+</body>
+</html>`;
+        }
+
+        function ncxXML(title, uid, chapters) {
+            const points = chapters.map((chapter, i) => `    <navPoint id="np${i + 1}" playOrder="${i + 1}">
+      <navLabel><text>${xmlEscape(chapter.title)}</text></navLabel>
+      <content src="ch${i + 1}.xhtml"/>
+    </navPoint>`).join('\n');
+
+            return `<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+  <head>
+    <meta name="dtb:uid" content="${xmlEscape(uid)}"/>
+    <meta name="dtb:depth" content="1"/>
+    <meta name="dtb:totalPageCount" content="0"/>
+    <meta name="dtb:maxPageNumber" content="0"/>
+  </head>
+  <docTitle><text>${xmlEscape(title)}</text></docTitle>
+  <navMap>
+${points}
+  </navMap>
+</ncx>`;
+        }
+
+        function opfXML(title, author, uid, url, chapters) {
+            const modified = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+            const manifest = chapters.map((_, i) =>
+                `    <item id="ch${i + 1}" href="ch${i + 1}.xhtml" media-type="application/xhtml+xml"/>`
+            ).join('\n');
+            const spine = chapters.map((_, i) => `    <itemref idref="ch${i + 1}"/>`).join('\n');
+            const sourceMeta = url ? `\n    <dc:source>${xmlEscape(url)}</dc:source>` : '';
+
+            return `<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="book-id">${xmlEscape(uid)}</dc:identifier>
+    <dc:title>${xmlEscape(title)}</dc:title>
+    <dc:creator>${xmlEscape(author)}</dc:creator>
+    <dc:language>en</dc:language>${sourceMeta}
+    <meta property="dcterms:modified">${modified}</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+    <item id="css" href="style.css" media-type="text/css"/>
+    <item id="titlepage" href="title.xhtml" media-type="application/xhtml+xml"/>
+${manifest}
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="titlepage"/>
+${spine}
+  </spine>
+</package>`;
+        }
+
+        const EPUB_CSS = `body { font-family: Georgia, serif; line-height: 1.5; margin: 0 5%; }
+h1 { font-size: 1.4em; line-height: 1.3; margin: 1.2em 0 0.8em; }
+h2 { font-size: 1.15em; margin: 1.4em 0 0.5em; }
+p { margin: 0 0 0.4em; text-indent: 1.2em; text-align: justify; }
+p.first { text-indent: 0; }
+.title-page { text-align: center; margin-top: 20%; }
+.title-page h1 { font-size: 1.9em; }
+.title-page .byline { text-indent: 0; text-align: center; font-style: italic; }
+.title-page .source { text-indent: 0; text-align: center; font-size: 0.75em; margin-top: 3em; word-wrap: break-word; }`;
+
+        const CONTAINER_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
+  </rootfiles>
+</container>`;
+
+        function buildEpub({ text, title, author, url }) {
+            const bookTitle = title.trim() || 'Untitled';
+            const bookAuthor = author.trim() || 'Unknown';
+            const uid = `urn:uuid:${uuid()}`;
+
+            const blocks = toBlocks(text);
+            // The title often comes from the first line; don't repeat it in the body.
+            if (blocks.length > 0 && blocks[0].text.trim().toLowerCase() === bookTitle.toLowerCase()) {
+                blocks.shift();
+            }
+            const chapters = toChapters(blocks, bookTitle);
+
+            if (chapters.length === 0) throw new Error('There is no text to put in the book.');
+
+            const files = [
+                { name: 'mimetype', data: 'application/epub+zip' },
+                { name: 'META-INF/container.xml', data: CONTAINER_XML },
+                { name: 'OEBPS/style.css', data: EPUB_CSS },
+                { name: 'OEBPS/title.xhtml', data: titlePageXHTML(bookTitle, bookAuthor, url) },
+                ...chapters.map((chapter, i) => ({
+                    name: `OEBPS/ch${i + 1}.xhtml`,
+                    data: chapterXHTML(chapter)
+                })),
+                { name: 'OEBPS/nav.xhtml', data: navXHTML(chapters) },
+                { name: 'OEBPS/toc.ncx', data: ncxXML(bookTitle, uid, chapters) },
+                { name: 'OEBPS/content.opf', data: opfXML(bookTitle, bookAuthor, uid, url, chapters) }
+            ];
+
+            return { blob: zipStore(files), chapters: chapters.length };
+        }
+
+        // --- Modal --------------------------------------------------------
+
+        function setEpubStatus(message) {
+            epubStatus.textContent = message;
+        }
+
+        function syncKindleFields() {
+            if (!metaEdited.title) epubTitleInput.value = source.title;
+            if (!metaEdited.author) epubAuthorInput.value = source.author;
+        }
+
+        function updateEpubMeta() {
+            const input = textInput.value.trim();
+            if (!input) {
+                epubMeta.textContent = '';
+                return;
+            }
+            if (isURL(input) && sourceInput !== input) {
+                epubMeta.textContent = 'The article will be fetched when you build the file.';
+                return;
+            }
+            const count = parseText(source.text || input).length;
+            const minutes = Math.max(1, Math.round(count / 250));
+            epubMeta.textContent = `${count.toLocaleString()} words · about ${minutes} min of ordinary reading`;
+        }
+
+        function openKindleModal() {
+            const input = textInput.value.trim();
+            if (input && !isURL(input) && sourceInput !== input) {
+                setSource(localSource(input), input);
+            }
+            syncKindleFields();
+            updateEpubMeta();
+            stepBuild.classList.remove('step-done');
+            stepSend.classList.remove('step-done');
+            epubDownloadBtn.textContent = 'Download EPUB';
+            epubDownloadBtn.disabled = !input;
+            setEpubStatus(input
+                ? 'Chapters and a table of contents are generated automatically. Nothing is uploaded anywhere.'
+                : 'Paste some text or a URL on the previous screen first.');
+            kindleModal.classList.remove('hidden');
+            epubDownloadBtn.focus();
+        }
+
+        function closeKindleModal() {
+            kindleModal.classList.add('hidden');
+        }
+
+        function isKindleModalOpen() {
+            return !kindleModal.classList.contains('hidden');
+        }
+
+        async function downloadEpub() {
+            epubDownloadBtn.disabled = true;
+            epubDownloadBtn.textContent = 'Building…';
+
+            try {
+                await ensureSource();
+                updateEpubMeta();
+
+                const title = epubTitleInput.value.trim() || source.title;
+                const author = epubAuthorInput.value.trim() || source.author;
+                const { blob, chapters } = buildEpub({ text: source.text, title, author, url: source.url });
+
+                const href = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = href;
+                link.download = `${slugify(title || 'article')}.epub`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(href), 1000);
+
+                const kb = Math.max(1, Math.round(blob.size / 1024));
+                setEpubStatus(`Saved ${link.download} — ${chapters} ${chapters === 1 ? 'chapter' : 'chapters'}, ${kb} KB.`);
+                stepBuild.classList.add('step-done');
+                epubDownloadBtn.textContent = 'Download again';
+            } catch (err) {
+                setEpubStatus(err.message || 'Could not build the EPUB.');
+                epubDownloadBtn.textContent = 'Download EPUB';
+            } finally {
+                epubDownloadBtn.disabled = false;
             }
         }
 
@@ -690,12 +1532,9 @@
             startBtn.textContent = 'Loading...';
 
             try {
-                let text = input;
-                if (isURL(input)) {
-                    text = await fetchURL(input);
-                }
+                setSource(isURL(input) ? await fetchURL(input) : localSource(input), input);
 
-                words = parseText(text);
+                words = parseText(source.text);
                 if (words.length === 0) {
                     throw new Error('No readable text found.');
                 }
@@ -820,6 +1659,9 @@
         // Event Listeners
         textInput.addEventListener('input', () => {
             startBtn.disabled = textInput.value.trim().length === 0;
+            // New content means the auto-filled EPUB metadata is stale again.
+            metaEdited.title = false;
+            metaEdited.author = false;
             updateEstimate();
         });
 
@@ -835,6 +1677,23 @@
         pauseBtn.addEventListener('click', togglePlayPause);
         backBtn.addEventListener('click', goBack);
         progressBar.addEventListener('click', seekToPosition);
+
+        // Send to Kindle
+        kindleCta.addEventListener('click', openKindleModal);
+        kindleBtnReading.addEventListener('click', () => {
+            pause();
+            openKindleModal();
+        });
+        kindleClose.addEventListener('click', closeKindleModal);
+        kindleModal.addEventListener('click', (e) => {
+            if (e.target === kindleModal) closeKindleModal();
+        });
+        epubDownloadBtn.addEventListener('click', downloadEpub);
+        epubTitleInput.addEventListener('input', () => { metaEdited.title = true; });
+        epubAuthorInput.addEventListener('input', () => { metaEdited.author = true; });
+        document.getElementById('kindle-send-link').addEventListener('click', () => {
+            stepSend.classList.add('step-done');
+        });
 
         // Touch gesture support for mobile
         const wordDisplay = document.querySelector('.word-display');
@@ -874,6 +1733,18 @@
 
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
+            // The Send to Kindle dialog owns the keyboard while it is open
+            if (isKindleModalOpen()) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeKindleModal();
+                } else if (e.key === 'Enter' && document.activeElement !== epubDownloadBtn) {
+                    e.preventDefault();
+                    downloadEpub();
+                }
+                return;
+            }
+
             // Only handle shortcuts when not typing in textarea
             if (document.activeElement === textInput && e.key !== 'Escape') {
                 return;
